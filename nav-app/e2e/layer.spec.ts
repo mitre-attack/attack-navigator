@@ -10,7 +10,7 @@ test('create, score, rename, and export an Enterprise layer', { tag: '@smoke' },
     // Reuse existing synthetic STIX fixtures; only data responses are replaced.
     await mockAttackData(page, [matrixSDO, TA0000, { ...T0001, name: 'Smoke technique' }, { ...T0003, name: 'Untouched technique' }]);
 
-    await page.goto('/');
+    await page.goto('./');
     await page.getByText('Create New Layer', { exact: true }).click();
     await page.getByRole('button', { name: 'Enterprise', exact: true }).click();
     await expect(page.locator('technique-cell')).toHaveCount(2);

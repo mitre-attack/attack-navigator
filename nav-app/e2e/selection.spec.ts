@@ -35,7 +35,7 @@ test('find, select, and clear techniques', { tag: '@smoke' }, async ({ page }) =
     await test.step('load deterministic ATT&CK data', async () => {
         await mockAttackData(page, [{ ...matrixSDO, tactic_refs: tactics.map(tactic => tactic.id) }, ...tactics, ...techniques]);
 
-        await page.goto('/');
+        await page.goto('./');
         await page.getByText('Create New Layer', { exact: true }).click();
         await page.getByRole('button', { name: 'Enterprise', exact: true }).click();
         await expect(page.locator('technique-cell')).toHaveCount(4);

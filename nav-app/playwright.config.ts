@@ -1,6 +1,10 @@
 import { defineConfig } from '@playwright/test';
 
 const externalURL = process.env.E2E_BASE_URL;
+const baseURL = new URL(externalURL || 'http://127.0.0.1:4173');
+if (!baseURL.pathname.endsWith('/')) {
+    baseURL.pathname += '/';
+}
 
 export default defineConfig({
     testDir: './e2e',
@@ -10,7 +14,7 @@ export default defineConfig({
     retries: 0,
     use: {
         browserName: 'chromium',
-        baseURL: externalURL || 'http://127.0.0.1:4173',
+        baseURL: baseURL.href,
         trace: 'retain-on-failure',
     },
     webServer: externalURL ? undefined : {

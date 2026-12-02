@@ -17,11 +17,12 @@ production build in `dist/browser`; rebuild after application changes.
 To test an already-running Navigator, set `E2E_BASE_URL`:
 
 ```sh
-E2E_BASE_URL=https://navigator.example.org npm run test:e2e
+E2E_BASE_URL=https://navigator.example.org/attack-navigator/ npm run test:e2e
 ```
 
 With `E2E_BASE_URL` set, Playwright skips the local server and tests the supplied
-URL. No local application build is needed. The target must be reachable and
+URL, preserving its deployment path. A trailing slash is optional. No local
+application build is needed. The target must be reachable and
 accessible without an interactive sign-in. The suite still mocks runtime
 configuration and ATT&CK data, so it tests the deployed application behavior
 rather than the target's configured data sources.
