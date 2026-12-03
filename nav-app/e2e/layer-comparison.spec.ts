@@ -66,7 +66,7 @@ test('compare APT3 and APT29 technique scores', { tag: '@smoke' }, async ({ page
 
     await test.step('load deterministic ATT&CK data', async () => {
         await mockAttackData(page, [matrixSDO, TA0000, ...techniques, ...groups, ...relationships]);
-        await page.goto('/');
+        await page.goto('./');
     });
 
     await test.step('create and score the APT3 layer', async () => {
