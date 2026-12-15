@@ -574,27 +574,46 @@ o888     88 o888   888o 8888o  88  88  888  88  888    888 o888   888o 888      
             </div>
 
             <!-- background color -->
-            <div *ngIf="configService.getFeature('manual_color') && isControlIncluded('technique_controls', 'manual_color')" class="control-row-item">
-                <div
-                    class="control-row-button dropdown noselect"
-                    [ngClass]="{ disabled: !viewModel.isCurrentlyEditing() }"
-                    (click)="viewModel.isCurrentlyEditing() ? (currentDropdown = currentDropdown !== 'colorpicker' ? 'colorpicker' : null) : continue"
+            <div
+                *ngIf="configService.getFeature('manual_color') && isControlIncluded('technique_controls', 'manual_color')"
+                class="control-row-item"
+                (keyup.escape)="currentDropdown = null; colorButton.focus()">
+                <button
+                    #colorButton
+                    type="button"
+                    class="control-row-button dropdown noselect color-trigger"
+                    [disabled]="!viewModel.isCurrentlyEditing()"
+                    [class.disabled]="colorButton.disabled"
+                    [attr.aria-expanded]="currentDropdown === 'colorpicker'"
+                    [attr.aria-label]="getControlDisplayName('technique_controls', 'manual_color')"
+                    (click)="currentDropdown = currentDropdown !== 'colorpicker' ? 'colorpicker' : null"
                     matTooltipPosition="below"
                     matTooltip="background color"
-                    [matTooltipDisabled]="!viewModel.isCurrentlyEditing()">
+                    [matTooltipDisabled]="colorButton.disabled">
                     <span class="control-label" *ngIf="showControlLabels['technique']">
                         {{ getControlDisplayName('technique_controls', 'manual_color') | titlecase }}
                     </span>
-                    <span class="material-icons" alt="edit background color">format_color_fill</span>
-                </div>
-                <!-- color picker (invisible, absolute)-->
-                <div class="colorpicker dropdown-container" #dropdown [class.left]="checkalign(dropdown)" *ngIf="currentDropdown === 'colorpicker'">
-                    <div class="color-block wide noselect dropdown" (click)="viewModel.editSelectedTechniques('color', '')">no color</div>
-                    <div
-                        class="color-block square"
-                        *ngFor="let color of viewModel.backgroundPresets"
-                        [style.background]="color"
-                        (click)="viewModel.editSelectedTechniques('color', color)"></div>
+                    <span class="material-icons" aria-hidden="true">format_color_fill</span>
+                </button>
+                <div
+                    class="colorpicker dropdown-container"
+                    role="group"
+                    aria-label="Background colors"
+                    #dropdown
+                    [class.left]="checkalign(dropdown)"
+                    *ngIf="currentDropdown === 'colorpicker'">
+                    <button type="button" class="color-block wide" (click)="viewModel.editSelectedTechniques('color', '')">no color</button>
+                    <ng-container *ngFor="let group of viewModel.backgroundColorGroups">
+                        <span>{{ group.name }}</span>
+                        <button
+                            type="button"
+                            class="color-block square"
+                            *ngFor="let color of group.colors; let i = index"
+                            [attr.aria-label]="group.name + ' ' + (i + 1)"
+                            [matTooltip]="color"
+                            [style.background]="color"
+                            (click)="viewModel.editSelectedTechniques('color', color)"></button>
+                    </ng-container>
                 </div>
             </div>
 

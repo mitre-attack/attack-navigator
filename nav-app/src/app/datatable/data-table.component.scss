@@ -62,28 +62,53 @@ $cellSize: 15px;
     }
 }
 
-.colorpicker {
+input.colorpicker {
     width: ($cellSize + 5 + 2) * 4 !important; //override preset width
     align-items: center;
     text-align: center;
+}
+
+.color-trigger {
+    box-sizing: content-box;
+    background: transparent;
+    border: none;
+    font: inherit;
+}
+
+.colorpicker.dropdown-container {
+    display: grid;
+    grid-template-columns: auto repeat(4, 24px);
+    gap: 6px;
+    padding: 6px;
+    align-items: center;
+    text-align: left;
+    font-size: 10pt;
 
     .color-block {
         cursor: pointer;
-        margin: 2.5px;
+        height: 24px;
+        padding: 0;
+        background: transparent;
+        color: inherit;
+        font: inherit;
         @include colors.adaptive-color('border', 1px solid black, 1px solid colors.color(dark-disabled));
 
-        &.square {
-            display: inline-block;
-            width: $cellSize;
-            height: $cellSize;
+        &.wide {
+            grid-column: 1 / -1;
         }
 
-        &.wide {
-            display: block;
-            height: $cellSize;
-            font-size: 10pt;
-            color: color.scale(white, $lightness: -50%);
-            @include colors.adaptive-color-dark-only('color', colors.color(dark-disabled));
+        @media (forced-colors: active) {
+            // Preserve the sample itself while using the system color for its border and focus ring.
+            &.square {
+                forced-color-adjust: none;
+                color: ButtonText;
+                border-color: currentColor;
+            }
+        }
+
+        &:focus-visible {
+            outline: 2px solid currentColor;
+            outline-offset: 1px;
         }
     }
 }
