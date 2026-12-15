@@ -369,8 +369,12 @@ from the view.
 
 ## ![Assigning Manual Colors](nav-app/src/assets/icons/ic_format_color_fill_black_24px.svg)Assigning Manual Colors
 
-Techniques can be assigned colors manually. Manually assigned colors supersede colors created by score. To remove a
-manually assigned color, select the "no color"box at the top of the interface.
+Select one or more techniques and open **Background Color** under **Technique Controls**. Each row names a color
+and shows four shades from darkest to lightest. Hover over a shade or focus it with Tab to see its hex value.
+Click a shade or press Enter or Space to apply it. Press Escape to close the palette.
+
+Manual colors override score-based colors. Choose **no color** to remove the manual color and show the score-based
+color again, if present.
 
 ## ![Scoring Techniques](nav-app/src/assets/icons/ic_insert_chart_black_24px.svg)Scoring Techniques
 

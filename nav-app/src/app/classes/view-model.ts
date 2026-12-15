@@ -46,36 +46,16 @@ export class ViewModel {
 
     public gradient: Gradient = new Gradient(); // scoring gradient
     public legendItems: any[] = [];
-    public backgroundPresets: string[] = [
-        '#e60d0d',
-        '#fc3b3b',
-        '#fc6b6b',
-        '#fca2a2',
-        '#e6550d',
-        '#fd8d3c',
-        '#fdae6b',
-        '#fdd0a2',
-        '#e6d60d',
-        '#fce93b',
-        '#fcf26b',
-        '#fcf3a2',
-        '#31a354',
-        '#74c476',
-        '#a1d99b',
-        '#c7e9c0',
-        '#3182bd',
-        '#6baed6',
-        '#9ecae1',
-        '#c6dbef',
-        '#756bb1',
-        '#9e9ac8',
-        '#bcbddc',
-        '#dadaeb',
-        '#636363',
-        '#969696',
-        '#bdbdbd',
-        '#d9d9d9',
+    public readonly backgroundColorGroups = [
+        { name: 'Red', colors: ['#e60d0d', '#fc3b3b', '#fc6b6b', '#fca2a2'] },
+        { name: 'Orange', colors: ['#e6550d', '#fd8d3c', '#fdae6b', '#fdd0a2'] },
+        { name: 'Yellow', colors: ['#e6d60d', '#fce93b', '#fcf26b', '#fcf3a2'] },
+        { name: 'Green', colors: ['#31a354', '#74c476', '#a1d99b', '#c7e9c0'] },
+        { name: 'Blue', colors: ['#3182bd', '#6baed6', '#9ecae1', '#c6dbef'] },
+        { name: 'Purple', colors: ['#756bb1', '#9e9ac8', '#bcbddc', '#dadaeb'] },
+        { name: 'Gray', colors: ['#636363', '#969696', '#bdbdbd', '#d9d9d9'] },
     ];
+    public backgroundPresets: string[] = this.backgroundColorGroups.flatMap((group) => group.colors);
     public legendColorPresets: string[] = [];
     public initializeScoresTo = ''; // value to initialize scores to
 
