@@ -556,31 +556,9 @@ disabled:
 
 # ![Rendering Layers as Images](nav-app/src/assets/icons/ic_camera_alt_black_24px.svg)Rendering Layers as Images
 
-Clicking the "render layer as image" button will open a pop-up window allowing the current layer to be rendered as an
-image. The download menu (<img src="nav-app/src/assets/icons/ic_file_download_black_24px.svg">) offers SVG, PNG, and
-PDF output. All three formats are generated locally in the browser; exporting does not send the layer to a server.
-SVG and PDF retain vector rendering. PNG is exported at the dimensions shown in the image-size controls.
-
-PDF files use bundled and embedded Roboto Condensed Regular and Bold fonts so their typography does not depend on fonts
-installed on the computer opening the PDF.
-
-The rendered matrix preserves the technique ordering configured by the layer and repeats techniques that occur in more
-than one tactic. Technique labels wrap into variable-height cells, while tactic headers show the tactic name and visible
-parent-technique count. A blue three-line marker identifies a parent whose sub-techniques are available but collapsed.
-Expanded sub-techniques are rendered according to the sub-technique display setting, and each technique or sub-technique
-retains its layer, aggregate-score, or score color independently.
-
-Wrapped technique labels are exported as independent, explicitly positioned SVG text elements inside a clipped cell
-viewport. The exported image therefore does not depend on CSS or renderer-specific automatic text wrapping.
-
-By default, a copyright line below the matrix identifies the active Navigator ATT&CK version and current year. It is
-included in SVG, PNG, and PDF output.
-
-<b>Note:</b> this feature has minor compatibility warnings with the Internet Explorer browser. For best results, please
-use Firefox, Chrome or Edge.
-
-The Microsoft Edge browser has a bug where the downloaded SVG will have the <code>.txt</code> extension. Renaming the
-extension to <code>.svg</code> will restore it as a valid svg file.
+In <b>Layer Controls</b>, open <b>Export</b> and click the camera icon (<b>Render layer as image</b>).
+In the preview, click <b>Download image</b> (<img src="nav-app/src/assets/icons/ic_file_download_black_24px.svg">)
+and choose SVG, PNG, or PDF.
 
 ## Measurement Units
 
@@ -589,36 +567,17 @@ pixels (px). This unit applies to controls for image size and legend position.
 
 ## ![Configuring Image Size](nav-app/src/assets/icons/ic_photo_size_select_large_black_24px.svg)Configuring Image Size
 
-The image size controls allow you to specify the width and height of the image, as well as the height of the header if
-one is present. The measurements are in units specified by the <a href="#measurement-units">
-measurement units</a> control.
-
-The default <b>Fit matrix</b> size uses 220 pixel tactic columns, 30 pixels for each wrapped line in a cell, and 24 pixel
-outer margins. Canvas width follows the number of visible tactics, while canvas height follows the tallest rendered
-tactic. Expanding sub-techniques therefore increases the canvas height instead of shrinking every cell. Enterprise with
-collapsed sub-techniques is approximately 3348 by 1808 pixels with the default 56-pixel copyright footer. Hiding the
-copyright line removes that footer space.
-
-The header height contributes to the total image height: if you have specified the image height to be 8.5 inches and the
-header height to be 1 inch, the technique table will be 7.5 inches and the header 1 inch for a total height of 8.5
-inches. If the header is disabled this control will not be editable.
+By default, <b>Fit matrix</b> sizes the image to the visible tactics and techniques. Select a paper size or
+choose <b>Custom</b> to enter the width and height. You can adjust the header height when the header is visible.
 
 ## ![Configuring Text](nav-app/src/assets/icons/ic_format_size_black_24px.svg)Configuring Text
 
-The text configuration dropdown allows for the configuration of the font
-(narrow sans-serif, serif, sans-serif, and monospace) of the exported render.
-
-Unlike in previous versions of the Navigator, in more recent versions of the ATT&CK Navigator text size is automatically
-calculated to optimize readability when auto-fit is enabled. The default is 18 pixels with auto-fit disabled, matching
-the standalone ATT&CK matrix generator; auto-fit remains available in the text configuration dropdown.
+Choose a font and size, or select <b>Auto-fit font size</b> to fit the labels to their cells.
 
 ## ![Customizing the Legend](nav-app/src/assets/icons/ic_view_list_black_24px.svg)Customizing the Legend
 
-This menu can only be opened if a <a href="#legend-bar">legend</a> is present on the layer or if techniques have been
-assigned scores. The checkbox allows you to undock the legend from the SVG header. Once undocked, the X and Y position
-controls can be used to position the legend in the image. The width and height inputs control the size of the legend
-when it is undocked. The measurements are in units specified by the <a href="#measurement-units">measurement units</a>
-control.
+Uncheck <b>Dock legend in header</b> to position the <a href="#legend-bar">legend</a> anywhere in the image.
+Use the X and Y positions to move it. Adjust the width and height to resize it.
 
 ## ![Display Settings](nav-app/src/assets/icons/ic_visibility_black_24px.svg)Display Settings
 
@@ -627,7 +586,7 @@ table cell borders can also be edited.
 
 - <b>Show header</b> controls whether the header is shown at all. If the legend is undocked from the header it will
   still be shown.
-- <b>Show copyright</b> controls whether the versioned MITRE copyright line and its reserved footer space are shown.
+- <b>Show copyright</b> adds the MITRE copyright notice below the matrix.
 - <b>Show about</b> controls whether the about (layer name and description) section of the header is visible. If the
   layer has no name nor description, the control will be disabled and the section automatically hidden.
 - <b>Show domain</b> controls whether the domain (layer domain and version) section is visible in the header. This
@@ -636,6 +595,7 @@ table cell borders can also be edited.
   will be disabled if the header is hidden in entirety.
 - <b>Show legend</b> controls whether the layer legend is visible. If the layer has no defined legend items or no
   scores, the control will be disabled and the legend will be automatically hidden.
+- <b>Show has sub-techniques icon</b> marks techniques with collapsed sub-techniques using three short lines.
 - The <b>sub-techniques</b> dropdown controls the visibility of sub-techniques in the rendered layer. Selecting "show
   all" will show all sub-techniques, "show expanded" will show sub-techniques whose parent techniques were expanded when
   the render button was clicked, and "show none" will show no sub-techniques.
